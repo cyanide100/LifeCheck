@@ -1,0 +1,2 @@
+data/diabetes_health_indicators.csv : CDC Diabetes Health Indicators (50,000-row sample of the BRFSS 2015 data; 'Diabetes_012' target, 2 = diabetes)
+data/framingham.csv : Framingham Heart Study (4,240 rows, target TenYearCHD)

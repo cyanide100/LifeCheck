@@ -1,0 +1,321 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>LifeCheck: Lifestyle Disease Risk Screening</title>
+<style>
+:root{--bg:#f4f7f5;--card:#fff;--ink:#16261f;--mut:#5b6b63;--line:#dce4df;--acc:#1f7a5a;--good:#2e8b57;--warn:#d98e04;--bad:#c4382f;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root{--bg:#121816;--card:#1b2420;--ink:#e8efea;--mut:#9db0a5;--line:#2b3832;--acc:#4cc59a;--good:#4cc98a;--warn:#f0b429;--bad:#ff6b60}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 system-ui,-apple-system,"Segoe UI",sans-serif}
+header{background:var(--acc);color:#fff;padding:22px 16px}header div,main{max-width:900px;margin:0 auto}
+h1{margin:0;font-size:1.7rem}header p{margin:4px 0 0;opacity:.92}main{padding:18px 16px 50px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px;margin-bottom:16px}
+h2{margin:0 0 10px;font-size:1.1rem}h3{margin:12px 0 4px;font-size:.95rem}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px}
+label{display:block;font-size:.84rem;color:var(--mut)}input,select{width:100%;margin-top:4px;padding:9px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink);font:inherit}
+button{background:var(--acc);color:#fff;border:0;border-radius:10px;padding:12px 22px;font:inherit;font-weight:600;cursor:pointer;margin-top:14px}
+button:disabled{opacity:.6}.res{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:16px}
+.top{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap}.badge{padding:3px 12px;border-radius:99px;color:#fff;font-weight:600;font-size:.85rem}
+.good{background:var(--good)}.warn{background:var(--warn)}.bad{background:var(--bad)}.gauge{text-align:center}.gauge svg{width:100%;max-width:240px}
+.pct{font-size:1.9rem;font-weight:700;margin-top:-18px}.drow{display:flex;align-items:center;gap:8px;font-size:.88rem;margin:5px 0}.drow .n{flex:0 0 42%}
+.bar{height:9px;border-radius:5px}.up{background:var(--bad)}.down{background:var(--good)}ul{padding-left:20px;margin:6px 0}
+.note{font-size:.82rem;color:var(--mut)}.hide{display:none!important}.chk{display:flex;gap:8px;align-items:center;margin:8px 0;color:var(--ink);font-size:.95rem}.chk input{width:auto;margin:0}
+.cmp{font-size:1.05rem;margin-top:10px}.scroll{overflow-x:auto}table{border-collapse:collapse;width:100%;min-width:720px;font-size:.85rem}
+th,td{border:1px solid var(--line);padding:6px 8px;text-align:left;vertical-align:top}th{background:var(--bg)}
+.sec{display:flex;gap:10px;flex-wrap:wrap;align-items:center;justify-content:space-between}
+.drv{border-top:1px solid var(--line);padding:10px 0}.dh{display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap}
+.pill{font-size:.72rem;padding:2px 8px;border-radius:99px;border:1px solid var(--line);white-space:nowrap}.pu{color:var(--bad);border-color:var(--bad)}.pd{color:var(--good);border-color:var(--good)}
+.pc{background:var(--acc);color:#fff;border-color:var(--acc)}.pn{color:var(--mut)}.meter{height:8px;background:var(--bg);border-radius:4px;margin:6px 0;overflow:hidden}.meter div{height:100%}
+.act{display:flex;gap:12px;padding:10px 0;border-top:1px solid var(--line)}.rk{flex:0 0 30px;height:30px;border-radius:50%;background:var(--acc);color:#fff;display:flex;align-items:center;justify-content:center;font-weight:700}
+.ab{flex:1}.tag{background:var(--warn);color:#fff;border-radius:99px;padding:1px 8px;font-size:.72rem;font-weight:600}
+.gain{display:flex;align-items:center;gap:8px;font-size:.82rem;margin-top:4px}.gl{flex:0 0 62px;color:var(--mut)}.gbar{flex:1;height:8px;background:var(--bg);border-radius:4px;overflow:hidden}.gbar div{height:100%;background:var(--good)}.gv{flex:0 0 80px;text-align:right}
+.step{padding:8px 0;border-top:1px solid var(--line);font-size:.92rem}.pre{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:10px}.pre button{margin:0;padding:8px 14px;background:var(--bg);color:var(--ink);border:1px solid var(--line)}
+.pair{display:flex;align-items:center;justify-content:center;gap:8px}.mini{text-align:center;flex:1;max-width:210px}.arr{font-size:1.6rem;color:var(--mut)}.pct.sm{font-size:1.4rem;margin-top:-14px}.verdict{text-align:center;font-weight:600;margin:6px 0 0}
+.sr{border-top:1px solid var(--line);margin-top:12px;padding-top:4px}
+.prog{height:8px;background:var(--bg);border-radius:4px;overflow:hidden;margin:6px 0 4px}#progbar{height:100%;background:var(--acc);width:25%;transition:width .2s}
+.sth{font-size:1.05rem;margin:12px 0 8px}.two{display:flex;gap:8px}.fld>span{display:block;font-size:.84rem;color:var(--mut)}.hint{display:block;font-size:.75rem;color:var(--mut);margin-top:3px}
+.nav{display:flex;gap:10px;align-items:center;flex-wrap:wrap}button.alt{background:var(--bg);color:var(--ink);border:1px solid var(--line)}
+</style></head><body>
+<header><div><h1>LifeCheck</h1><p>Early risk screening for diabetes and heart disease, explained in plain language.</p></div></header>
+<main>
+<div class="card"><h2>Your details</h2><div class="prog"><div id="progbar"></div></div><div class="note" id="stepl"></div>
+<div id="form"></div>
+<div class="nav"><button id="back" class="alt hide">Back</button><button id="next">Next</button><button id="go" class="hide">Check my risk</button><span id="err" class="note"></span></div></div>
+<div id="out" class="hide">
+<div class="sec"><h2 style="margin:0">Your results</h2><button id="pdf" style="margin:0">Download PDF report</button></div>
+<div class="card" id="body" style="margin-top:12px"></div>
+<div class="res" id="res"></div>
+<div class="card"><h2>What would help you most</h2><p class="note">We re-ran the model with each change on its own, so you can see what really moves your risk. Numbers are percentage points of risk. They show how the model's estimate changes, based on patterns in survey data, so real results will vary.</p>
+<div id="acts"></div><h3>Your fastest path</h3><div id="path"></div></div>
+<div class="card"><h2>Try your own what-if</h2><p class="note">Pick a preset or adjust the controls. Results update instantly.</p>
+<div class="pre" id="pre"></div><div class="grid" id="simctl"></div><div id="sim"></div></div>
+<div class="card"><h2>Your 7-day diet and exercise plan</h2><p class="note" id="planhead"></p>
+<div class="scroll" id="plan"></div><div id="limit"></div>
+<p class="note">A general starting plan, not medical or dietary advice. If you have diabetes, take medicines, or have a medical condition, check it with your doctor or a dietitian first.</p></div>
+</div>
+<p class="note">LifeCheck is a screening aid, not a diagnosis. Risk is compared with people in the training datasets (CDC BRFSS survey and the Framingham Heart Study, mostly US data), so it may be less accurate for other populations, including South Asians. Talk to a doctor about any concerns. Nothing you enter is stored or sent anywhere: the calculation runs in your browser.</p>
+</main>
+<script>
+const $=id=>document.getElementById(id);
+const YN=[["1","Yes"],["0","No"]],NY=[["0","No"],["1","Yes"]];
+const F={
+age:["Age (years)","num",45,"Adults 18 and over"],male:["Sex","sel",[["1","Male"],["0","Female"]]],
+veg:["Diet preference","sel",[["1","Vegetarian"],["0","Non-vegetarian"]],"Used for your meal plan"],
+weight_kg:["Weight (kg)","num",78],
+asian:["Use South Asian BMI and waist cutoffs?","sel",YN,"Recommended if your family is from India, Pakistan, Bangladesh, Nepal or Sri Lanka"],
+systolic_bp:["Systolic blood pressure","num",125,"The top number of a reading like 120/80"],
+total_chol:["Total cholesterol, mg/dL (optional)","num","","Skip this if you do not know it"],
+high_bp:["Told you have high blood pressure?","sel",NY],high_chol:["Told you have high cholesterol?","sel",NY],
+bp_meds:["On blood pressure medication?","sel",NY],has_diabetes:["Diagnosed with diabetes?","sel",NY],
+smoker:["Do you smoke?","sel",NY],active:["30+ minutes of activity most days?","sel",YN],
+fruits:["Fruit daily?","sel",YN],veggies:["Vegetables daily?","sel",YN],heavy_alcohol:["Heavy drinker?","sel",NY]};
+const STEPS=[["About you",["age","male","veg"]],["Your body",["height","weight_kg","waist","asian"]],
+["Your health",["systolic_bp","total_chol","high_bp","high_chol","bp_meds","has_diabetes"]],["Your habits",["smoker","active","fruits","veggies","heavy_alcohol"]]];
+function field(id){
+  if(id==="height")return '<div class="fld"><span>Height</span><div class="two"><div id="h_cm" style="flex:1"><input id="height_cm" type="number" step="any" value="170"></div><div id="h_ft" class="two hide" style="flex:1"><input id="h_f" type="number" value="5" placeholder="feet"><input id="h_i" type="number" value="7" placeholder="inches"></div><select id="h_unit" style="flex:0 0 125px"><option value="cm">cm</option><option value="in">feet + inches</option></select></div></div>';
+  if(id==="waist")return '<div class="fld"><span>Waist (optional)</span><div class="two"><input id="waist" type="number" step="any" value=""><select id="w_unit" style="flex:0 0 95px"><option value="cm">cm</option><option value="in">inches</option></select></div><span class="hint">Measure around your belly button</span></div>';
+  const [l,t,v,h]=F[id];
+  const inner=t==="sel"?'<select id="'+id+'">'+v.map(o=>'<option value="'+o[0]+'">'+o[1]+'</option>').join("")+'</select>':'<input id="'+id+'" type="number" step="any" value="'+v+'">';
+  return '<label>'+l+inner+(h?'<span class="hint">'+h+'</span>':'')+'</label>';}
+$("form").innerHTML=STEPS.map((s,i)=>'<div id="st'+i+'" class="'+(i?"hide":"")+'"><h3 class="sth">'+s[0]+'</h3><div class="grid">'+s[1].map(field).join("")+'</div>'+(i===1?'<p id="bmilive" style="font-weight:600"></p>':'')+'</div>').join("");
+const r1=x=>Math.round(x*10)/10;
+function collect(dw){const b={};
+  Object.keys(F).forEach(id=>{const t=F[id][1],e=$(id);b[id]=t==="sel"?e.value==="1":(e.value===""?null:Number(e.value));});
+  b.height_cm=r1($("h_unit").value==="in"?((Number($("h_f").value)||0)*12+(Number($("h_i").value)||0))*2.54:Number($("height_cm").value));
+  const w=$("waist").value;b.waist_cm=w===""?null:r1(Number(w)*($("w_unit").value==="in"?2.54:1));
+  b.weight_kg+=dw||0;return b;}
+function check(n){const b=collect(0);
+  if(n===0&&!(b.age>=18&&b.age<=100))return "Please enter an age between 18 and 100.";
+  if(n===1){if(!(b.height_cm>=100&&b.height_cm<=250))return "Please check your height.";
+    if(!(b.weight_kg>=20&&b.weight_kg<=300))return "Please check your weight.";
+    if(b.waist_cm!==null&&!(b.waist_cm>=40&&b.waist_cm<=200))return "Please check your waist size, or leave it empty.";}
+  if(n===2&&!(b.systolic_bp>=70&&b.systolic_bp<=250))return "Please check your blood pressure (the top number).";
+  return "";}
+let STEP=0;
+function showStep(n){STEP=n;STEPS.forEach((_,i)=>$("st"+i).classList.toggle("hide",i!==n));
+  $("progbar").style.width=((n+1)/STEPS.length*100)+"%";$("stepl").textContent="Step "+(n+1)+" of "+STEPS.length+": "+STEPS[n][0];
+  $("back").classList.toggle("hide",n===0);$("next").classList.toggle("hide",n===STEPS.length-1);$("go").classList.toggle("hide",n!==STEPS.length-1);$("err").textContent="";}
+function bmiLive(){const b=collect(0);
+  $("bmilive").textContent=(b.height_cm>=100&&b.height_cm<=250&&b.weight_kg>=20)?"Your BMI is "+bodyInfo(b).bmi.toFixed(1)+" ("+bodyInfo(b).cat.toLowerCase()+")":"";}
+$("next").onclick=()=>{const m=check(STEP);if(m){$("err").textContent=m;return;}showStep(STEP+1);};
+$("back").onclick=()=>showStep(STEP-1);
+$("h_unit").onchange=()=>{const inch=$("h_unit").value==="in";
+  if(inch){const t=Number($("height_cm").value)/2.54;let f=Math.floor(t/12),i=Math.round(t-f*12);if(i===12){f++;i=0;}$("h_f").value=f;$("h_i").value=i;}
+  else $("height_cm").value=Math.round(((Number($("h_f").value)||0)*12+(Number($("h_i").value)||0))*2.54);
+  $("h_cm").classList.toggle("hide",inch);$("h_ft").classList.toggle("hide",!inch);bmiLive();};
+let WU="cm";
+$("w_unit").onchange=()=>{const v=$("waist").value,to=$("w_unit").value;if(v!==""&&to!==WU)$("waist").value=r1(Number(v)*(to==="in"?1/2.54:2.54));WU=to;};
+$("form").addEventListener("input",bmiLive);
+showStep(0);bmiLive();
+const M={"diabetes": {"f": ["HighBP", "HighChol", "BMI", "Smoker", "PhysActivity", "Fruits", "Veggies", "HvyAlcoholConsump", "Sex", "Age"], "mu": [0.43268, 0.42542, 28.4506, 0.44432, 0.7537, 0.63195, 0.8091, 0.05625, 0.43818, 8.03622], "sd": [0.49545, 0.49441, 6.6071, 0.49689, 0.43086, 0.48228, 0.39301, 0.2304, 0.49616, 3.05581], "w": [0.5153, 0.3739, 0.46307, 0.0606, -0.14897, -0.05475, -0.05367, -0.24342, 0.07959, 0.43074], "b": -2.31805, "base": 0.1381}, "heart": {"f": ["male", "age", "currentSmoker", "BPMeds", "diabetes", "totChol", "sysBP", "BMI"], "mu": [0.42866, 49.66392, 0.49204, 0.0283, 0.02594, 236.67011, 132.43986, 25.82453], "sd": [0.49488, 8.57172, 0.49994, 0.16583, 0.15897, 43.9535, 22.03291, 4.11537], "w": [0.27587, 0.5687, 0.19091, 0.07784, 0.11555, 0.10538, 0.37106, 0.01794], "b": -1.97871, "base": 0.1518}};
+const LABEL={HighBP:"High blood pressure",HighChol:"High cholesterol",BMI:"Body weight (BMI)",Smoker:"Smoking",PhysActivity:"Physical activity",Fruits:"Fruit intake",Veggies:"Vegetable intake",HvyAlcoholConsump:"Heavy alcohol use",Sex:"Sex",Age:"Age",male:"Sex",age:"Age",currentSmoker:"Smoking",BPMeds:"Blood pressure medication",diabetes:"Diabetes",totChol:"Cholesterol level",sysBP:"Blood pressure"};
+const SMOKE="Quitting smoking is the biggest single change; ask your doctor about help to quit.",SALT="Reduce salt, stay active, and check your blood pressure regularly.",CHOL="Cut fried and processed food and get your cholesterol checked.";
+const ADVICE={BMI:"Losing even 5% of body weight lowers risk; start by cutting sugary drinks and snacks.",PhysActivity:"Aim for 30 minutes of brisk walking most days; start with 10 minutes after meals.",Smoker:SMOKE,currentSmoker:SMOKE,HighBP:SALT,sysBP:SALT,Fruits:"Add a portion of fruit to your daily routine.",Veggies:"Add vegetables to at least two meals a day.",HvyAlcoholConsump:"Cut back on alcohol; fewer drinks per week helps blood sugar and blood pressure.",HighChol:CHOL,totChol:CHOL};
+function rowsOf(p){const bmi=p.weight_kg/Math.pow(p.height_cm/100,2),ac=Math.min(13,Math.max(1,Math.floor((p.age-20)/5)+1)),ch=p.total_chol||200,n=Number;
+return{diabetes:[n(p.high_bp||p.systolic_bp>=140),n(p.high_chol||ch>=240),bmi,n(p.smoker),n(p.active),n(p.fruits),n(p.veggies),n(p.heavy_alcohol),n(p.male),ac],
+heart:[n(p.male),p.age,n(p.smoker),n(p.bp_meds),n(p.has_diabetes),ch,p.systolic_bp,bmi]};}
+function runModel(key,row){const m=M[key];let z=m.b;const imp=m.f.map((f,i)=>{const c=m.w[i]*(row[i]-m.mu[i])/m.sd[i];z+=c;return{feature:f,label:LABEL[f]||f,impact:c};});
+const prob=1/(1+Math.exp(-z)),r=prob/m.base,band=r<1?"Lower than average":r<2?"Above average":r<4?"High":"Very high";
+const drivers=imp.sort((a,b)=>Math.abs(b.impact)-Math.abs(a.impact)).slice(0,4);
+const advice=drivers.filter(d=>d.impact>0&&ADVICE[d.feature]).map(d=>ADVICE[d.feature]);
+const pct=Math.round(prob*1000)/10,names=drivers.filter(d=>d.impact>0).map(d=>d.label).join(", ")||"none of the checked factors";
+return{risk_percent:pct,ratio:Math.round(r*100)/100,band,model:"logistic regression",drivers,advice,explanation:"Compared with people in the study data, your "+key+" risk is "+band.toLowerCase()+" (about "+pct+"%). Main factors raising it: "+names+"."};}
+async function predict(b){const r=rowsOf(b);return{diabetes:runModel("diabetes",r.diabetes),heart:runModel("heart",r.heart)};}
+function esc(s){return String(s).replace(/[&<>]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;"}[c]));}
+
+/* ---- BMI and waist ---- */
+function bodyInfo(b){
+  const h=b.height_cm/100,bmi=b.weight_kg/(h*h),c=b.asian?[18.5,23,27.5]:[18.5,25,30];
+  const o={bmi,cat:bmi<c[0]?"Underweight":bmi<c[1]?"Healthy weight":bmi<c[2]?"Overweight":"Obese",
+    cut:b.asian?"South Asian cutoffs (healthy BMI 18.5 to 22.9)":"WHO cutoffs (healthy BMI 18.5 to 24.9)",
+    range:[Math.round(c[0]*h*h),Math.round((c[1]-0.1)*h*h)],over:bmi>=c[1]};
+  if(b.waist_cm){const lim=b.asian?(b.male?90:80):(b.male?94:80),r=b.waist_cm/b.height_cm;
+    o.waist=b.waist_cm>=lim?"Above the healthy limit of "+lim+" cm":"Within the healthy limit (under "+lim+" cm)";o.waistBad=b.waist_cm>=lim;
+    o.whtr="Waist-to-height ratio "+r.toFixed(2)+(r>=0.5?" (0.5 or more suggests extra risk)":" (under 0.5 is good)");}
+  return o;}
+function bodyCard(o){
+  return '<h2>Body measurements</h2><div class="top"><div><b>BMI '+o.bmi.toFixed(1)+'</b>: '+o.cat+'</div><span class="badge '+(o.cat==="Healthy weight"?"good":o.cat==="Overweight"||o.cat==="Underweight"?"warn":"bad")+'">'+o.cat+'</span></div>'
+  +'<p class="note">'+o.cut+'. Healthy weight for your height: about '+o.range[0]+' to '+o.range[1]+' kg. South Asians tend to develop diabetes and heart disease at lower BMI, so the lower cutoffs are safer to use.</p>'
+  +(o.waist?'<p><b>Waist:</b> '+o.waist+'. '+o.whtr+'.</p>':'<p class="note">Add your waist size to see the waist check.</p>');}
+
+/* ---- gauge ---- */
+function gauge(ratio){
+  const P=(a,r)=>{const t=a*Math.PI/180;return[(100-r*Math.cos(t)).toFixed(1),(100-r*Math.sin(t)).toFixed(1)]};
+  const arc=(a,z,v)=>{const p=P(a,80),q=P(z,80);return '<path d="M'+p[0]+' '+p[1]+' A80 80 0 0 1 '+q[0]+' '+q[1]+'" style="stroke:var(--'+v+')" stroke-width="14" fill="none"/>';};
+  const a=Math.min(ratio,4)/4*180,n=P(a,64);
+  return '<svg viewBox="0 0 200 112" role="img" aria-label="Risk dial">'+arc(0,44,"good")+arc(46,89,"warn")+arc(91,180,"bad")
+   +'<line x1="100" y1="100" x2="'+n[0]+'" y2="'+n[1]+'" style="stroke:var(--ink)" stroke-width="4" stroke-linecap="round"/><circle cx="100" cy="100" r="6" style="fill:var(--ink)"/>'
+   +'<text x="14" y="111" font-size="8" style="fill:var(--mut)">Lower</text><text x="152" y="111" font-size="8" style="fill:var(--mut)">Higher</text></svg>';}
+const WHY={BMI:"Extra body fat, especially around the waist, makes your body less responsive to insulin and strains the heart.",HighBP:"High pressure slowly damages blood vessels and drives both heart disease and diabetes.",sysBP:"High pressure slowly damages blood vessels and drives heart disease.",HighChol:"Cholesterol builds up in artery walls and raises heart attack risk.",totChol:"Cholesterol builds up in artery walls and raises heart attack risk.",Smoker:"Smoking damages blood vessels and raises both heart and diabetes risk.",currentSmoker:"Smoking damages blood vessels and is one of the biggest heart risks.",PhysActivity:"Regular activity helps your muscles use sugar and keeps blood pressure down.",Fruits:"Fibre and nutrients from fruit help blood sugar and heart health.",Veggies:"Vegetables add fibre and nutrients that protect blood sugar and the heart.",HvyAlcoholConsump:"Heavy drinking raises blood pressure and blood sugar.",Age:"Risk rises naturally with age, so regular check-ups matter more.",age:"Risk rises naturally with age, so regular check-ups matter more.",Sex:"Men tend to develop heart disease earlier on average.",male:"Men tend to develop heart disease earlier on average.",BPMeds:"Being on blood pressure medicine usually means pressure has been a problem.",diabetes:"Having diabetes greatly increases heart disease risk."};
+const CHG=new Set(["BMI","PhysActivity","Smoker","currentSmoker","Fruits","Veggies","HvyAlcoholConsump","HighBP","sysBP","HighChol","totChol"]);
+function valueOf(f,b,o){const yn=v=>v?"Yes":"No";
+  return({BMI:"BMI "+o.bmi.toFixed(1),Age:b.age+" years",age:b.age+" years",Sex:b.male?"Male":"Female",male:b.male?"Male":"Female",
+  HighBP:(b.high_bp||b.systolic_bp>=140)?"High ("+b.systolic_bp+")":"Not high ("+b.systolic_bp+")",sysBP:b.systolic_bp+" mmHg",
+  HighChol:yn(b.high_chol||(b.total_chol||0)>=240),totChol:(b.total_chol||200)+" mg/dL"+(b.total_chol?"":" (assumed)"),
+  Smoker:yn(b.smoker),currentSmoker:yn(b.smoker),PhysActivity:b.active?"Active most days":"Low activity",Fruits:b.fruits?"Daily":"Not daily",Veggies:b.veggies?"Daily":"Not daily",
+  HvyAlcoholConsump:yn(b.heavy_alcohol),BPMeds:yn(b.bp_meds),diabetes:yn(b.has_diabetes)})[f]||"";}
+function driverRows(ds,b,o){
+  const mx=Math.max(...ds.map(d=>Math.abs(d.impact)),1e-9);
+  return ds.map(d=>{const rel=Math.abs(d.impact)/mx,sz=rel>=.66?"Major":rel>=.33?"Moderate":"Minor",up=d.impact>0,ch=CHG.has(d.feature);
+  return '<div class="drv"><div class="dh"><div><b>'+esc(d.label)+'</b><div class="note">Your value: '+esc(valueOf(d.feature,b,o))+'</div></div><div><span class="pill '+(up?"pu":"pd")+'">'+(up?"Raises":"Lowers")+' risk: '+sz+'</span> <span class="pill '+(ch?"pc":"pn")+'">'+(ch?"You can change this":"Cannot change")+'</span></div></div>'
+   +'<div class="meter"><div class="'+(up?"up":"down")+'" style="width:'+Math.max(6,rel*100)+'%"></div></div><div class="note">'+esc(WHY[d.feature]||"")+'</div></div>';}).join("");}
+function bandCls(x){return x==="Lower than average"?"good":x==="Above average"?"warn":"bad";}
+function card(title,r,b,o){
+  if(r.error)return '<div class="card"><h2>'+title+'</h2><p>'+esc(r.error)+'</p></div>';
+  const test=r.band==="Lower than average"?"Keep up your habits and re-check once a year.":(title.startsWith("Diabetes")?"Consider a blood sugar (HbA1c) test with your doctor.":"Consider a blood pressure and cholesterol check with your doctor.");
+  return '<div class="card"><div class="top"><h2>'+title+'</h2><span class="badge '+bandCls(r.band)+'">'+esc(r.band)+'</span></div>'
+   +'<div class="gauge">'+gauge(r.ratio||1)+'<div class="pct">'+r.risk_percent+'%</div></div><p>'+esc(r.explanation)+'</p>'
+   +'<h3>Why your risk is what it is</h3>'+driverRows(r.drivers,b,o)+'<p class="note">'+test+' (Model: '+esc(r.model)+')</p></div>';}
+
+/* ---- 7-day plan ---- */
+function makePlan(b,o){
+  const salt=b.high_bp||b.bp_meds||b.systolic_bp>=130,sugar=o.over||b.has_diabetes,fat=b.high_chol||(b.total_chol||0)>=200;
+  const B=["Vegetable poha with peanuts","Besan chilla (2) with mint chutney","Moong dal cheela with curd","Vegetable oats upma","Idli (2) with sambar","Vegetable daliya (broken wheat porridge)","Ragi dosa with sambar"];
+  const L=["2 multigrain rotis, dal, mixed sabzi, cucumber salad","Small bowl brown rice, rajma, salad","2 rotis, palak paneer (little oil), curd","Jowar roti, chana dal, bhindi sabzi","Vegetable khichdi with curd and salad","2 rotis, tofu or paneer bhurji, sabzi","Brown rice pulao with raita and salad"];
+  const D=["Vegetable soup, 1 roti, paneer sabzi","Dal with lauki sabzi, 1 roti","Paneer tikka (grilled) with salad","Mixed vegetable curry, 1 roti","Moong dal soup with sauteed vegetables","Tofu or paneer stir-fry with vegetables, 1 roti","Light vegetable khichdi"];
+  const S=["Roasted chana","1 fruit (guava, apple or papaya)","Handful of almonds or walnuts","Sprouts chaat","Buttermilk (chaas), unsweetened","Cucumber and carrot sticks","Roasted makhana"];
+  if(!b.veg){B[1]="Egg bhurji (2 eggs) with 1 multigrain toast";L[5]="2 rotis, fish curry (little oil), sabzi";D[2]="Grilled chicken or fish tikka with salad";D[5]="Egg curry (2 eggs, less oil) with vegetables, 1 roti";}
+  const M=b.active?["30-minute brisk walk","30 minutes: walk and 2 sets of bodyweight exercises","40-minute walk, cycle or swim","30 minutes yoga or stretching","30-minute brisk walk and strength","45-minute walk or sport","Rest day: easy walk or yoga"]
+    :["10-minute walk after dinner","15-minute brisk walk","15-minute walk and 5 minutes stretching","20-minute brisk walk","20-minute walk and 10 chair stands","25-minute brisk walk","Rest day: gentle 20-minute walk or yoga"];
+  const H=[salt?"No extra salt at the table; skip papad, pickle and namkeen":"Drink 2 to 3 litres of water; swap one sugary drink for water",
+    b.smoker?"Pick a quit date and tell one person; ask your doctor about quit support":"Sleep 7 to 8 hours at a fixed bedtime",
+    o.over?"Use a smaller plate and stop eating at 80% full":"Eat dinner 2 to 3 hours before bed",
+    "Read labels: choose items low in sugar and salt",
+    b.smoker?"Swap each cigarette urge for a 5-minute walk or water":"Add one extra vegetable portion to lunch",
+    "Plan and prep next week's healthy meals","Review the week: check your weight and blood pressure if you can"];
+  const lim=[];
+  if(sugar)lim.push("sweets, sugary chai, cold drinks, fruit juice, white bread, and large portions of white rice");
+  if(salt)lim.push("pickles, papad, namkeen, instant noodles and packaged soups (hidden salt)");
+  if(fat||b.smoker)lim.push("ghee and vanaspati in excess, samosa, pakora, bakery items and deep-fried snacks");
+  if(b.heavy_alcohol)lim.push("alcohol");
+  const days=["Mon","Tue","Wed","Thu","Fri","Sat","Sun"].map((d,i)=>({d,b:B[i],l:L[i],s:S[i],n:D[i],m:M[i],h:H[i]}));
+  return{days,lim};}
+function planHtml(p){
+  return '<table><tr><th>Day</th><th>Breakfast</th><th>Lunch</th><th>Snack</th><th>Dinner</th><th>Move</th><th>Habit</th></tr>'
+   +p.days.map(x=>'<tr><td><b>'+x.d+'</b></td><td>'+x.b+'</td><td>'+x.l+'</td><td>'+x.s+'</td><td>'+x.n+'</td><td>'+x.m+'</td><td>'+x.h+'</td></tr>').join("")+'</table>';}
+
+/* ---- PDF report (no libraries) ---- */
+function pdfBlob(items){
+  const clean=s=>String(s).replace(/[\u2013\u2014]/g,"-").replace(/[\u2018\u2019]/g,"'").replace(/[^\x20-\x7e]/g,"?").replace(/([()\\])/g,"\\$1");
+  let c="";
+  items.forEach(i=>{c+=i.t==="r"?i.rgb.join(" ")+" rg "+i.x+" "+i.y+" "+i.w+" "+i.h+" re f\n"
+    :"BT /"+(i.b?"F2":"F1")+" "+i.size+" Tf "+(i.rgb||[0,0,0]).join(" ")+" rg "+i.x+" "+i.y+" Td ("+clean(i.s)+") Tj ET\n";});
+  const objs=["<< /Type /Catalog /Pages 2 0 R >>","<< /Type /Pages /Kids [3 0 R] /Count 1 >>",
+   "<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 4 0 R /F2 5 0 R >> >> /Contents 6 0 R >>",
+   "<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica >>","<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold >>",
+   "<< /Length "+c.length+" >>\nstream\n"+c+"endstream"];
+  let out="%PDF-1.4\n";const off=[];
+  objs.forEach((o,i)=>{off.push(out.length);out+=(i+1)+" 0 obj\n"+o+"\nendobj\n";});
+  const x=out.length;
+  out+="xref\n0 "+(objs.length+1)+"\n0000000000 65535 f \n"+off.map(o=>String(o).padStart(10,"0")+" 00000 n \n").join("")+"trailer\n<< /Size "+(objs.length+1)+" /Root 1 0 R >>\nstartxref\n"+x+"\n%%EOF";
+  return new Blob([out],{type:"application/pdf"});}
+function buildPdf(L){
+  const it=[],wrap=(s,n)=>{const w=s.split(" "),r=[];let l="";w.forEach(x=>{if((l+" "+x).length>n&&l){r.push(l);l=x;}else l=l?l+" "+x:x;});if(l)r.push(l);return r;};
+  let y=806;
+  const add=(s,size=9,b=false,rgb,ind=40)=>wrap(s,Math.floor(515/(size*0.5))).forEach(t=>{it.push({t:"t",x:ind,y,size,b,rgb,s:t});y-=size+3.5;});
+  const gap=n=>{y-=n;};
+  it.push({t:"r",x:0,y:800,w:595,h:42,rgb:[0.12,0.48,0.35]});
+  it.push({t:"t",x:40,y:815,size:20,b:true,rgb:[1,1,1],s:"LifeCheck Screening Report"});y=784;
+  add("Date: "+new Date().toISOString().slice(0,10)+"   |   Screening aid only, not a diagnosis. Please discuss with a doctor.",8,false,[0.35,0.4,0.38]);gap(4);
+  const b=L.b,o=L.o;
+  add("Profile",11,true);add("Age "+b.age+", "+(b.male?"male":"female")+", height "+b.height_cm+" cm, weight "+b.weight_kg+" kg, systolic BP "+b.systolic_bp+(b.waist_cm?", waist "+b.waist_cm+" cm":"")+(b.smoker?", smoker":", non-smoker")+(b.active?", active":", low activity")+".");
+  add("BMI "+o.bmi.toFixed(1)+" ("+o.cat+"; "+(b.asian?"South Asian":"WHO")+" cutoffs). Healthy weight for height: about "+o.range[0]+" to "+o.range[1]+" kg."+(o.waist?" Waist: "+o.waist+". "+o.whtr+".":""));gap(5);
+  [["Diabetes risk",L.r.diabetes],["Heart disease risk (10-year)",L.r.heart]].forEach(([t,r])=>{
+    const col=r.band==="Lower than average"?[0.18,0.55,0.34]:r.band==="Above average"?[0.85,0.56,0.02]:[0.77,0.22,0.18];
+    add(t+": "+r.risk_percent+"% - "+r.band,11,true,col);
+    it.push({t:"r",x:40,y:y+2,w:300,h:7,rgb:[0.87,0.89,0.88]});it.push({t:"r",x:40,y:y+2,w:Math.max(4,300*Math.min(r.ratio||1,4)/4),h:7,rgb:col});y-=8;
+    add("Main drivers: "+r.drivers.filter(d=>d.impact>0).map(d=>d.label).join(", ")+".");
+    r.advice.slice(0,3).forEach(a=>add("- "+a,9,false,undefined,48));gap(4);});
+  if(L.acts&&L.acts.length){add("Your biggest wins (risk points saved, each change on its own)",11,true);
+    L.acts.slice(0,3).forEach((a,i)=>add((i+1)+". "+a.name+": diabetes -"+Math.max(0,a.dd).toFixed(1)+" pts, heart -"+Math.max(0,a.dh).toFixed(1)+" pts."));gap(4);}
+  add("7-day plan snapshot",11,true);
+  L.p.days.forEach(d=>add(d.d+": "+d.b+"; lunch: "+d.l+"; dinner: "+d.n+"; move: "+d.m+"."));
+  if(L.p.lim.length)add("Limit this week: "+L.p.lim.join("; ")+".",9,true);gap(4);
+  add("Suggested check-ups: blood sugar (HbA1c or fasting glucose), blood pressure, and cholesterol with your doctor, especially if either risk is above average.",9);gap(3);
+  add("This report is generated from a logistic regression / machine learning model trained on public US datasets (CDC BRFSS, Framingham). It may be less accurate for other populations and is not medical advice.",7.5,false,[0.35,0.4,0.38]);
+  return pdfBlob(it);}
+async function savePdf(){
+  if(!LAST)return;const blob=buildPdf(LAST);
+  try{const dl=window.claude&&claude.use?await claude.use("downloads"):null;
+    if(dl){await dl.save({filename:"LifeCheck-report.pdf",data:blob});}
+    else{const a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download="LifeCheck-report.pdf";document.body.appendChild(a);a.click();a.remove();}
+  }catch(e){}}
+
+/* ---- wiring ---- */
+let LAST=null;
+function cl(o){return Object.assign({},o);}
+function ACTS(b,o){
+  const A=[],kg=Math.max(2,Math.round(b.weight_kg*0.07));
+  if(o.over)A.push({id:"weight",kg,name:"Lose "+kg+" kg (7% of your weight)",how:"About 0.5 kg a week: smaller portions of rice and roti, no sugary drinks, a daily walk.",apply:m=>{m.weight_kg-=kg;}});
+  if(!b.active)A.push({id:"active",name:"Walk briskly 30 minutes most days",how:"Start with 10 minutes after each meal and add 5 minutes every week.",apply:m=>{m.active=true;}});
+  if(!(b.fruits&&b.veggies))A.push({id:"fruit",name:"Eat fruit and vegetables daily",how:"Half your plate as sabzi or salad at lunch and dinner, and one fruit as a snack.",apply:m=>{m.fruits=true;m.veggies=true;}});
+  if(b.smoker)A.push({id:"smoke",name:"Quit smoking",how:"Set a quit date, ask your doctor about nicotine replacement, and break the chai-and-cigarette habit.",apply:m=>{m.smoker=false;}});
+  if(b.heavy_alcohol)A.push({id:"alc",name:"Cut down heavy drinking",how:"Keep several alcohol-free days a week and no more than one drink a day.",apply:m=>{m.heavy_alcohol=false;}});
+  if(b.systolic_bp>=120)A.push({id:"bp",name:"Lower blood pressure by 10 points",how:"Cut salt (pickles, papad, namkeen), walk daily, lose weight, and take prescribed medicine regularly.",apply:m=>{m.systolic_bp=Math.max(100,m.systolic_bp-10);}});
+  if(b.high_chol||(b.total_chol||0)>=200)A.push({id:"chol",name:"Bring cholesterol under control",how:"Less fried food and ghee, more oats, dal and nuts, and ask your doctor about a lipid test.",apply:m=>{m.high_chol=false;m.total_chol=180;}});
+  return A;}
+function gainBar(l,v,mx){return '<div class="gain"><span class="gl">'+l+'</span><div class="gbar"><div style="width:'+Math.max(0,v)/mx*100+'%"></div></div><span class="gv">'+(v>=0.05?"&minus;"+v.toFixed(1)+" pts":"little change")+'</span></div>';}
+async function buildActions(b,o){
+  const list=ACTS(b,o),base=await predict(b);
+  const res=await Promise.all(list.map(async a=>{const m=cl(b);a.apply(m);const p=await predict(m);
+    return Object.assign({},a,{dd:base.diabetes.risk_percent-p.diabetes.risk_percent,dh:base.heart.risk_percent-p.heart.risk_percent});}));
+  res.sort((x,y)=>(y.dd+y.dh)-(x.dd+x.dh));
+  const mx=Math.max(...res.flatMap(a=>[a.dd,a.dh]),0.1);
+  $("acts").innerHTML=res.length?res.map((a,i)=>'<div class="act"><div class="rk">'+(i+1)+'</div><div class="ab"><div><b>'+esc(a.name)+'</b>'+(i===0&&a.dd+a.dh>=0.05?' <span class="tag">Biggest impact</span>':'')+'</div><div class="note">'+esc(a.how)+'</div>'+gainBar("Diabetes",a.dd,mx)+gainBar("Heart",a.dh,mx)+'</div></div>').join("")
+    :'<p>No obvious changeable risk factors were found. Keep your current habits and get regular check-ups.</p>';
+  const m=cl(b),steps=[];let cur=base;
+  for(const a of res){if(a.dd+a.dh<0.05)continue;a.apply(m);cur=await predict(m);steps.push({a,cur});
+    if(cur.diabetes.band==="Lower than average"&&cur.heart.band==="Lower than average")break;}
+  const pr=(x,k)=>x[k].risk_percent+"% ("+x[k].band.toLowerCase()+")";
+  let h=steps.map((s,i)=>'<div class="step"><b>Step '+(i+1)+':</b> '+esc(s.a.name)+'<br><span class="note">Then: diabetes '+pr(s.cur,"diabetes")+', heart '+pr(s.cur,"heart")+'</span></div>').join("");
+  if(!steps.length)h='<p>Your risk is already low, or none of the changeable factors move it much. Focus on keeping your habits.</p>';
+  else if(cur.diabetes.band!=="Lower than average"||cur.heart.band!=="Lower than average")h+='<p class="note">Even with every change, part of your risk comes from things you cannot change, like age, sex and family history. That makes regular check-ups especially important.</p>';
+  else h+='<p><b>Together these steps could bring both risks below the average of the study data.</b></p>';
+  $("path").innerHTML=h;return res;}
+const SIMIDS=[["active","s_active"],["fruit","s_fruit"],["smoke","s_smoke"],["alc","s_alc"],["chol","s_chol"]];
+let SIMN=0,SIMB=null;
+function badge(x){return '<span class="badge '+bandCls(x)+'">'+esc(x)+'</span>';}
+function simRow(t,a,c){const d=a.risk_percent-c.risk_percent;
+  const v=d>=0.05?"Down "+d.toFixed(1)+" points ("+Math.round(d/Math.max(a.risk_percent,0.1)*100)+"% lower)":d<=-0.05?"Up "+(-d).toFixed(1)+" points":"No real change";
+  const mv=a.band!==c.band?" Moves from "+a.band.toLowerCase()+" to "+c.band.toLowerCase()+".":"";
+  return '<div class="sr"><h3>'+t+'</h3><div class="pair"><div class="mini">'+gauge(a.ratio||1)+'<div class="pct sm">'+a.risk_percent+'%</div><div class="note">Now</div>'+badge(a.band)+'</div><div class="arr">&rarr;</div><div class="mini">'+gauge(c.ratio||1)+'<div class="pct sm">'+c.risk_percent+'%</div><div class="note">With changes</div>'+badge(c.band)+'</div></div><p class="verdict">'+v+'.'+mv+'</p></div>';}
+async function runSim(){
+  if(!SIMB)return;const id=++SIMN,b=SIMB,m=cl(b),w=Number($("s_w").value),p=Number($("s_b").value);
+  $("sv_w").textContent=w;$("sv_b").textContent=p;
+  m.weight_kg=b.weight_kg+w;m.systolic_bp=Math.max(90,b.systolic_bp+p);
+  if($("s_active").checked)m.active=true;if($("s_fruit").checked){m.fruits=true;m.veggies=true;}
+  if($("s_smoke").checked)m.smoker=false;if($("s_alc").checked)m.heavy_alcohol=false;
+  if($("s_chol").checked){m.high_chol=false;m.total_chol=180;}
+  try{const [x,y]=await Promise.all([predict(b),predict(m)]);if(id!==SIMN)return;
+    $("sim").innerHTML=simRow("Diabetes risk",x.diabetes,y.diabetes)+simRow("Heart disease risk",x.heart,y.heart);
+  }catch(e){$("sim").textContent="Could not calculate.";}}
+function setSim(ids,acts){
+  $("s_w").value=0;$("s_b").value=0;SIMIDS.forEach(([,e])=>{$(e).checked=false;});
+  ids.forEach(id=>{const a=acts.find(x=>x.id===id);if(id==="weight"&&a)$("s_w").value=-a.kg;else if(id==="bp")$("s_b").value=-10;else{const e=SIMIDS.find(x=>x[0]===id);if(e)$(e[1]).checked=true;}});
+  runSim();}
+function initSim(b,o,acts){
+  SIMB=b;const has=id=>ACTS(b,o).some(a=>a.id===id);
+  const names={active:"Walk briskly 30 min most days",fruit:"Eat fruit and vegetables daily",smoke:"Quit smoking",alc:"Cut heavy drinking",chol:"Control cholesterol"};
+  $("simctl").innerHTML='<label>Weight change: <b id="sv_w">0</b> kg<input id="s_w" type="range" min="-25" max="5" value="0"></label>'
+   +'<label>Blood pressure change: <b id="sv_b">0</b> mmHg<input id="s_b" type="range" min="-30" max="10" value="0"></label>'
+   +SIMIDS.map(([id,e])=>'<label class="chk '+(has(id)?"":"hide")+'"><input type="checkbox" id="'+e+'"> '+names[id]+'</label>').join("");
+  $("pre").innerHTML='<button id="p3">Do my top 3 steps</button><button id="pall">Do everything</button><button id="pr">Reset</button>';
+  $("p3").onclick=()=>setSim(acts.slice(0,3).map(a=>a.id),acts);
+  $("pall").onclick=()=>setSim(acts.map(a=>a.id),acts);
+  $("pr").onclick=()=>setSim([],acts);
+  ["s_w","s_b",...SIMIDS.map(x=>x[1])].forEach(i=>$(i).addEventListener("input",runSim));
+  runSim();}
+$("go").onclick=async()=>{
+  const b=collect(0);$("err").textContent="";
+  for(let n=0;n<STEPS.length;n++){const m=check(n);if(m){showStep(n);$("err").textContent=m;return;}}
+  $("go").disabled=true;
+  try{const r=await predict(b),o=bodyInfo(b),p=makePlan(b,o);LAST={b,r,o,p,acts:[]};
+    $("body").innerHTML=bodyCard(o);
+    $("res").innerHTML=card("Diabetes risk",r.diabetes,b,o)+card("Heart disease risk (10-year)",r.heart,b,o);
+    $("planhead").textContent="Built around your top risk factors"+(o.over?", with portion control for weight":"")+(b.veg?" (vegetarian).":" (includes eggs, fish and chicken).");
+    $("plan").innerHTML=planHtml(p);
+    $("limit").innerHTML=p.lim.length?'<h3>Limit this week</h3><ul>'+p.lim.map(x=>'<li>'+x+'</li>').join("")+'</ul>':"";
+    $("out").classList.remove("hide");$("out").scrollIntoView({behavior:"smooth"});
+    LAST.acts=await buildActions(b,o);initSim(b,o,LAST.acts);
+  }catch(e){$("err").textContent="Could not reach the server. Is it running?";}
+  $("go").disabled=false;};
+$("pdf").onclick=savePdf;
+</script></body></html>

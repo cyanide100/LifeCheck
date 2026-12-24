@@ -1,0 +1,17 @@
+{
+  "best": "random_forest",
+  "results": {
+    "logistic_regression": {
+      "roc_auc": 0.794,
+      "recall": 0.741,
+      "precision": 0.286,
+      "f1": 0.412
+    },
+    "random_forest": {
+      "roc_auc": 0.801,
+      "recall": 0.781,
+      "precision": 0.282,
+      "f1": 0.414
+    }
+  }
+}

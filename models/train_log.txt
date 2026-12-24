@@ -1,0 +1,12 @@
+
+== diabetes (base rate 0.138) ==
+                     roc_auc  recall  precision     f1
+logistic_regression    0.794   0.741      0.286  0.412
+random_forest          0.801   0.781      0.282  0.414
+Best model: random_forest
+
+== heart (base rate 0.152) ==
+                     roc_auc  recall  precision     f1
+logistic_regression    0.699   0.597      0.252  0.355
+random_forest          0.677   0.628      0.228  0.335
+Best model: logistic_regression

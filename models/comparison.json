@@ -1,0 +1,12 @@
+{
+  "diabetes": {
+    "ml_model": "random_forest",
+    "ml_auc": 0.801,
+    "point_score_auc": 0.762
+  },
+  "heart": {
+    "ml_model": "logistic_regression",
+    "ml_auc": 0.699,
+    "point_score_auc": 0.675
+  }
+}
